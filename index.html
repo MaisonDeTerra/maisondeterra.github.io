@@ -675,6 +675,8 @@ border-radius:999px;padding:11px 18px;font-weight:600;min-height:44px}
 .opt-label{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
 color:var(--muted);margin:18px 0 8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts-finish{flex-wrap:nowrap}
+.opts-finish .opt{flex:1 1 0;text-align:center}
 .opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:500;min-height:44px}
 .opt[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .opt small{display:block;font-size:.75rem;font-weight:400;opacity:.75}
@@ -1281,7 +1283,7 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       +'<p class="opt-label" id="size-label-'+p.code+'">Size · '+sizes.length+' options</p>'
       +'<select class="size-select" data-size-select aria-labelledby="size-label-'+p.code+'">'+sizeOpts+'</select>'
       +'<p class="opt-label" id="finish-label-'+p.code+'">Finish</p>'
-      +'<div class="opts" role="group" aria-labelledby="finish-label-'+p.code+'">'
+      +'<div class="opts opts-finish" role="group" aria-labelledby="finish-label-'+p.code+'">'
       +'<button type="button" class="opt" data-finish="rolled" aria-pressed="true">Rolled canvas<small>frame it your way</small></button>'
       +'<button type="button" class="opt" data-finish="framed" aria-pressed="false">Framed<small>ready to hang</small></button></div>'
       +'<div data-frame-wrap hidden><p class="opt-label" id="frame-label-'+p.code+'">Frame</p>'
