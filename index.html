@@ -680,6 +680,28 @@ color:var(--muted);margin:18px 0 8px}
 .opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:500;min-height:44px}
 .opt[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .opt small{display:block;font-size:.75rem;font-weight:400;opacity:.75}
+/* frame swatch selector: four equal columns, swatch over centred name */
+.opts-frame{flex-wrap:nowrap}
+.opts-frame .opt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;
+gap:8px;padding:10px 4px 8px;border-color:transparent;background:transparent;border-radius:14px;
+text-align:center;color:var(--ink)}
+.opts-frame .opt[aria-pressed="true"]{background:transparent;color:var(--ink);border-color:transparent}
+.opts-frame .opt:disabled{color:var(--ink);cursor:default}
+@media (hover:hover){.opts-frame .opt:not(:disabled):hover{border-color:var(--line);background:#fff}}
+.opts-frame .opt:focus-visible{outline:2px solid var(--terra);outline-offset:1px}
+.swatch{width:32px;height:32px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(43,43,40,.1)}
+.swatch-black{background:#1a1a1a}
+.swatch-gold{background:linear-gradient(135deg,#e6c98c 0%,#C9A86A 45%,#8C6D2F 100%)}
+.swatch-white{background:#fff;border:1px solid #b3ab9c}
+.swatch-wood{background:linear-gradient(135deg,#a06a42 0%,#8B5E3C 55%,#6f4527 100%)}
+.opts-frame .opt[aria-pressed="true"] .swatch{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.frame-name{font-size:.9rem;font-weight:500;line-height:1.25}
+.opts-frame .opt[aria-pressed="true"] .frame-name{font-weight:600}
+.frame-note{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+[data-frame-wrap]{transition:opacity .25s ease}
+[data-frame-wrap].is-dimmed{opacity:.45}
+[data-frame-wrap].is-dimmed .opts-frame{pointer-events:none}
+@media (prefers-reduced-motion:reduce){[data-frame-wrap]{transition:none}}
 .selected-price{margin:20px 0 0;font-size:1.05rem}
 .selected-price strong{font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1}
 .selected-price s{color:var(--muted)}
@@ -1256,9 +1278,11 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       return '<option value="'+i+'"'+(i===defaultIdx?' selected':'')+'>'
         +sz.in.replace('x','×')+' in ('+sz.cm.replace('x','×')+' cm) — rolled '
         +money(sz.rolled_sale_usd*mult)+'</option>';}).join('');
+    var SWATCHES=['black','gold','white','wood'];
     var frameOpts=shop.frame_options.map(function(f,i){
-      return '<button type="button" class="opt" data-frame="'+i+'" aria-pressed="'+(i===0)+'">'
-        +esc(frameName(f))+(i===0?'<small>shown in room photos</small>':'')+'</button>';}).join('');
+      return '<button type="button" class="opt" data-frame="'+i+'" aria-pressed="'+(i===0)+'" disabled>'
+        +'<span class="swatch swatch-'+SWATCHES[i]+'" aria-hidden="true"></span>'
+        +'<span class="frame-name">'+esc(frameName(f))+'</span></button>';}).join('');
     var related=FEED.products.filter(function(q){return q.series===p.series&&q.code!==p.code;})
       .slice(0,3).map(function(q){
         return '<button type="button" data-open="'+q.code+'"><span class="img-wrap"><img src="'+flatSrc(q)+'" alt="'
@@ -1286,8 +1310,9 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       +'<div class="opts opts-finish" role="group" aria-labelledby="finish-label-'+p.code+'">'
       +'<button type="button" class="opt" data-finish="rolled" aria-pressed="true">Rolled canvas<small>frame it your way</small></button>'
       +'<button type="button" class="opt" data-finish="framed" aria-pressed="false">Framed<small>ready to hang</small></button></div>'
-      +'<div data-frame-wrap hidden><p class="opt-label" id="frame-label-'+p.code+'">Frame</p>'
-      +'<div class="opts" role="group" aria-labelledby="frame-label-'+p.code+'">'+frameOpts+'</div></div>'
+      +'<div data-frame-wrap class="is-dimmed"><p class="opt-label" id="frame-label-'+p.code+'">Frame</p>'
+      +'<div class="opts opts-frame" role="group" aria-labelledby="frame-label-'+p.code+'">'+frameOpts+'</div></div>'
+      +'<p class="frame-note">Room photos show the Black frame.</p>'
       +'<p class="selected-price"><strong data-sel-price></strong> <s data-sel-list></s> '
       +'<span class="off">45% launch sale</span></p>'
       +'<p class="warn"><strong>Please note:</strong> the listed price is the <strong>rolled-canvas</strong> price. '
@@ -1311,11 +1336,12 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       panel.querySelector('[data-sel-list]').textContent=money(list);
       panel.querySelector('[data-variant-sku]').textContent=skuOf(p)+'-'
         +sz.in.replace('x','X')+'-'+(framed?'FRM-'+FRAME_CODES[Number(panel.dataset.frame)]:'ROL');
-      panel.querySelector('[data-frame-wrap]').hidden=!framed;
+      panel.querySelector('[data-frame-wrap]').classList.toggle('is-dimmed',!framed);
       panel.querySelectorAll('[data-finish]').forEach(function(b){
         b.setAttribute('aria-pressed',String(b.dataset.finish===panel.dataset.finish));});
       panel.querySelectorAll('[data-frame]').forEach(function(b){
-        b.setAttribute('aria-pressed',String(b.dataset.frame===panel.dataset.frame));});
+        b.setAttribute('aria-pressed',String(b.dataset.frame===panel.dataset.frame));
+        b.disabled=!framed;});
     }
     panel.querySelector('[data-size-select]').addEventListener('change',function(e){
       panel.dataset.size=e.target.value;updateVariant();});
