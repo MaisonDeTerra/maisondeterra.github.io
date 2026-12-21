@@ -893,9 +893,7 @@ align-items:center;justify-content:center;z-index:2;padding:0}
 <section id="collection"><div class="wrap">
   <div class="sec-head"><div>
     <h2>Shop all paintings</h2>
-    <p>Neutral abstracts, impasto florals, green botanical and white peony paintings.
-    Open any painting to choose from its full size range — up to 36 sizes — and finish. Prices in USD; the price shown is the
-    rolled-canvas price at 45% launch sale.</p>
+    
   </div></div>
   <div class="toolbar">
     <div class="search">
@@ -911,7 +909,6 @@ align-items:center;justify-content:center;z-index:2;padding:0}
         <option value="name">Name A–Z</option>
       </select>
     </div>
-    <p class="results" id="results" aria-live="polite"></p>
   </div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No paintings match that search. Try a name, a collection, or an SKU like MDT-OIL-A01.</p>
@@ -1358,8 +1355,7 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
   // so the shop stays fast as the catalogue grows past 100 paintings.
   var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
   var BATCH=12, view={filter:'all',query:'',sort:'featured',shown:BATCH};
-  var resultsEl=document.getElementById('results'),
-      emptyEl=document.getElementById('empty'),
+  var emptyEl=document.getElementById('empty'),
       moreBtn=document.getElementById('load-more');
   function matches(card){
     if(view.filter!=='all'&&card.getAttribute('data-series')!==view.filter)return false;
@@ -1379,9 +1375,6 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
     cards.forEach(function(card){card.hidden=visibleSet.indexOf(card)===-1;});
     // keep the grid in the chosen order
     sorted.forEach(function(card){grid.appendChild(card);});
-    resultsEl.textContent=matched.length===FEED.products.length
-      ? 'Showing '+visible+' of '+matched.length+' paintings'
-      : visible+' of '+matched.length+' matching paintings ('+FEED.products.length+' in the collection)';
     emptyEl.hidden=matched.length>0;
     moreBtn.hidden=visible>=matched.length;
     moreBtn.textContent='Show more paintings ('+(matched.length-visible)+' remaining)';
