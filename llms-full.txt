@@ -1,6 +1,6 @@
 # MaisonDeTerra
 
-MaisonDeTerra is operated by Growth Education Limited. It sells 15 hand-painted oil paintings for modern homes — neutral abstracts, impasto florals, green botanical and white peony — from US$99 at 45% launch sale.
+MaisonDeTerra is operated by Growth Education Limited. It sells 22 hand-painted oil paintings for modern homes — neutral abstracts, impasto florals, green botanical and white peony — from US$99 at 45% launch sale.
 
 ## Facts
 
@@ -24,9 +24,16 @@ MaisonDeTerra is operated by Growth Education Limited. It sells 15 hand-painted 
 - White Flower Impasto (MDT-OIL-B01, Impasto Floral & Wave): 2 sizes, from US$203 rolled / US$431 framed at 45% launch sale. White flower impasto with heavy palette-knife texture.
 - Rose Garden Impasto (MDT-OIL-B02, Impasto Floral & Wave): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Red and pink roses with deep green leaves, thick impasto texture.
 - Poppy Field (MDT-OIL-B03, Impasto Floral & Wave): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Red poppy field with yellow centres and deep green stems.
+- Sunflower Impasto (MDT-OIL-B04, Impasto Floral & Wave): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Five yellow sunflowers with brown centres and deep green leaves.
 - Ocean Wave 3D (MDT-OIL-B05, Impasto Floral & Wave): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Thick impasto ocean wave in turquoise and white.
+- Sunset Lake (MDT-OIL-B06, Impasto Floral & Wave): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Orange sunset over a calm lake, gold light rippling across the water.
+- Mountain Landscape (MDT-OIL-B07, Impasto Floral & Wave): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Snow-white peaks above a deep green valley, a thin gold sunset line across a cool grey sky.
+- Lavender Field (MDT-OIL-B08, Impasto Floral & Wave): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Deep purple lavender rows running to a pale lavender horizon, sage green stems, heavy palette-knife texture.
 - Green Botanical (MDT-OIL-C01, Green Interior): 36 sizes, from US$99 rolled / US$212 framed at 45% launch sale. Lush green botanical leaves in sage and deep green with terracotta buds.
+- Forest Landscape (MDT-OIL-C02, Green Interior): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Tall trees in deep green, sage mist drifting between the trunks, soft light falling through the leaves, cream light spots on a quiet forest path.
 - Green Pool Swimmers (MDT-OIL-C03, Green Interior): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Abstract swimmers in a green pool, seen from above.
+- Olive Branch (MDT-OIL-C04, Green Interior): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Olive branches in sage and deep green leaves, set in a warm terracotta vase against a cream impasto wall.
+- Dark Green Still Life (MDT-OIL-C05, Green Interior): 36 sizes, from US$99 rolled / US$212 framed at 45% launch sale. White peonies in a dark vase against a deep green ground, with one blush pink bud and a fallen petal.
 - White Peony Two Blooms (MDT-OIL-D01, White Peony): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Two large white peonies on a deep green ground with deep pink centres.
 
 ## Pages
