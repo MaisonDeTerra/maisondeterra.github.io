@@ -633,11 +633,6 @@ border:1px solid var(--line);background:#fff;font-size:1rem;z-index:2}
 .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .panel-imgs img{width:100%;height:auto;display:block;margin-bottom:14px;border:6px solid #fff;box-shadow:0 8px 24px rgba(43,43,40,.14)}
 .panel-info h3{font-size:2rem;margin:6px 0 8px}
-.price-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem}
-.price-table th,.price-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-.price-table th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.price-table s{color:var(--muted);font-weight:400}
-.cm{display:block;font-size:.8rem;color:var(--muted)}
 .warn{background:#f7ecdd;border:1px solid #e5cfb2;padding:12px 14px;font-size:.92rem}
 .etsy-btn{display:block;text-align:center;background:var(--terra-d);color:#fff;text-decoration:none;
 font-weight:600;padding:14px 18px;border-radius:999px;margin-top:16px;min-height:44px}
@@ -727,14 +722,12 @@ justify-content:space-between;gap:14px;flex-wrap:wrap}
 .foot-brand{font-size:1.15rem;letter-spacing:.06em;overflow-wrap:anywhere}}
 @media (max-width:560px){.related-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
 .wordmark{font-size:1.25rem}.nav nav{gap:14px}.nav nav a{font-size:.9rem}}
-.all-prices{margin-top:16px}
 /* watermark is burned into the image files in assets/ — no CSS overlay, so downloads carry it too */
 .img-wrap{position:relative;display:block}
 .panel-imgs .img-wrap{margin-bottom:14px}
 .panel-imgs .img-wrap img{margin-bottom:0}
 .size-select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
 background:#fff;font:inherit;font-weight:500;color:var(--ink)}
-.all-prices summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
 @media (max-width:560px){
 .search{flex-basis:100%;max-width:none}
 .sort{flex:1 1 100%}
@@ -1005,11 +998,6 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       +'</div>';
     grid.appendChild(card);
 
-    var rows=sizes.map(function(s){
-      return '<tr><td>'+s.in+' in<span class="cm">'+s.cm+' cm</span></td>'
-        +'<td><strong>'+money(s.rolled_sale_usd*mult)+'</strong> <s>'+money(s.rolled_list_usd*mult)+'</s></td>'
-        +'<td><strong>'+money(s.frame_sale_usd*mult)+'</strong> <s>'+money(s.frame_list_usd*mult)+'</s></td></tr>';
-    }).join('');
     var panel=document.createElement('div');
     panel.className='panel';panel.id='panel-'+p.code;panel.hidden=true;
     panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
@@ -1059,15 +1047,11 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       +'<p class="warn"><strong>Please note:</strong> the listed price is the <strong>rolled-canvas</strong> price. '
       +'Rolled canvas arrives rolled and needs separate framing; only the framed version is ready to hang.</p>'
       +'<a class="etsy-btn" href="'+esc(buyUrl(p))+'" target="_blank" rel="noopener">'+buyLabel(p)+'</a>'
-      +'<p class="micro">Checkout and buyer protection on Etsy. Prices in USD. '
-      +'<a href="#terms" data-close-link>Terms</a></p>'
+      +'<p class="micro"><a href="#terms" data-close-link>Terms</a></p>'
       +'<ul class="assure">'
       +'<li>Approval photo sent before shipping — no reply in 48 hours ships as photographed</li>'
       +'<li>AI-assisted design, hand-painted reproduction in oil on canvas</li>'
       +'<li>Made to order in your chosen size and finish</li></ul>'
-      +'<details class="all-prices"><summary>All sizes &amp; prices</summary>'
-      +'<table class="price-table"><thead><tr><th>Size</th><th>Rolled canvas</th>'
-      +'<th>Framed, ready to hang</th></tr></thead><tbody>'+rows+'</tbody></table></details>'
       +'</div></div>'
       +(related?'<div class="related"><h4>You may also like</h4><div class="related-grid">'
         +related+'</div></div>':'')
