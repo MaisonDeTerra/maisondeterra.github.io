@@ -1,0 +1,14 @@
+# MaisonDeTerra
+
+> MaisonDeTerra sells 15 hand-painted oil paintings for calm, modern homes — neutral abstracts, impasto florals, green botanical and white peony — from US$99 at 45% launch sale. Sizes run 24×18 to 108×54 in, rolled or framed. Each painting is made to order in 7–10 days, you approve a photo before it ships, and shipping is free worldwide in 5–10 days.
+
+## Pages
+
+- [Home](https://maisondeterra.github.io/)
+- [Size guide](https://maisondeterra.github.io/size-guide/)
+- [FAQ](https://maisondeterra.github.io/faq/)
+- [White Flower Impasto (B01)](https://maisondeterra.github.io/paintings/b01/)
+- [Beige Colour Block (A01)](https://maisondeterra.github.io/paintings/a01/)
+- [Wabi Sabi Black Starry (A04)](https://maisondeterra.github.io/paintings/a04/)
+- [Oil paintings for the living room](https://maisondeterra.github.io/collections/living-room/)
+- [White peony oil paintings](https://maisondeterra.github.io/collections/white-peony/)

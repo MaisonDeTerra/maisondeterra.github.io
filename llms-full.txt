@@ -1,0 +1,41 @@
+# MaisonDeTerra
+
+MaisonDeTerra is operated by Growth Education Limited. It sells 15 hand-painted oil paintings for modern homes — neutral abstracts, impasto florals, green botanical and white peony — from US$99 at 45% launch sale.
+
+## Facts
+
+- Sizes: landscape 30 sizes, 24×18 to 108×54 in; portrait 36 sizes, 16×24 to 60×120 in; square 17 sizes, 20×20 to 100×100 in. White Flower Impasto (MDT-OIL-B01) comes in two sizes only, 24×32 and 30×30 in.
+- The listed price is the rolled-canvas price. Rolled canvas arrives rolled and needs separate framing. The framed version arrives stretched, framed and ready to hang. Frames: Black (default), Gold, White hairline, Wood.
+- Production takes 7–10 days, including drying time for thick impasto paint. Shipping is free worldwide and takes 5–10 days after production.
+- The workshop sends a photo of the finished painting for approval before shipping. If there is no reply within 48 hours, it ships as photographed.
+- 14-day returns. These terms are governed by the laws of Hong Kong.
+- Each design is AI-assisted; the painting is a hand-painted reproduction of an AI-assisted design, made by a workshop painter in oil on canvas. Never sold as a 100% hand-painted original.
+
+## Paintings
+
+- Beige Colour Block (MDT-OIL-A01, Neutral Abstract): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Terracotta, charcoal and cream colour-block abstract with a fine gold line.
+- Black and Gold Geometric (MDT-OIL-A02, Neutral Abstract): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Black ground with gold geometric lines, a cream patch and an ember-orange slash.
+- Sage Green Abstract (MDT-OIL-A03, Neutral Abstract): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Calm sage-green abstract with a deep-green shadow band and terracotta accent.
+- Wabi Sabi Black Starry (MDT-OIL-A04, Neutral Abstract): 36 sizes, from US$99 rolled / US$212 framed at 45% launch sale. Textured black abstract with white speckles scattered like a starry sky.
+- Beige Sculptural Set (MDT-OIL-A05, Neutral Abstract): 17 sizes, from US$214 rolled / US$458 framed at 45% launch sale. A set of two square beige sculptural abstracts; sold as a pair, per-piece prices x2.
+- Terracotta Arch (MDT-OIL-A06, Neutral Abstract): 36 sizes, from US$99 rolled / US$212 framed at 45% launch sale. Deep terracotta arch on a cream ground, cut by a fine charcoal arc.
+- Grey and White Minimal (MDT-OIL-A07, Neutral Abstract): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Soft grey and white colour-block minimal abstract with generous empty space.
+- Gold Leaf Abstract (MDT-OIL-A08, Neutral Abstract): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Gold-leaf abstract on a warm cream ground with brown brushwork.
+- White Flower Impasto (MDT-OIL-B01, Impasto Floral & Wave): 2 sizes, from US$203 rolled / US$431 framed at 45% launch sale. White flower impasto with heavy palette-knife texture.
+- Rose Garden Impasto (MDT-OIL-B02, Impasto Floral & Wave): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Red and pink roses with deep green leaves, thick impasto texture.
+- Poppy Field (MDT-OIL-B03, Impasto Floral & Wave): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Red poppy field with yellow centres and deep green stems.
+- Ocean Wave 3D (MDT-OIL-B05, Impasto Floral & Wave): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Thick impasto ocean wave in turquoise and white.
+- Green Botanical (MDT-OIL-C01, Green Interior): 36 sizes, from US$99 rolled / US$212 framed at 45% launch sale. Lush green botanical leaves in sage and deep green with terracotta buds.
+- Green Pool Swimmers (MDT-OIL-C03, Green Interior): 30 sizes, from US$115 rolled / US$247 framed at 45% launch sale. Abstract swimmers in a green pool, seen from above.
+- White Peony Two Blooms (MDT-OIL-D01, White Peony): 17 sizes, from US$107 rolled / US$229 framed at 45% launch sale. Two large white peonies on a deep green ground with deep pink centres.
+
+## Pages
+
+- [Home](https://maisondeterra.github.io/)
+- [Size guide](https://maisondeterra.github.io/size-guide/)
+- [FAQ](https://maisondeterra.github.io/faq/)
+- [White Flower Impasto (B01)](https://maisondeterra.github.io/paintings/b01/)
+- [Beige Colour Block (A01)](https://maisondeterra.github.io/paintings/a01/)
+- [Wabi Sabi Black Starry (A04)](https://maisondeterra.github.io/paintings/a04/)
+- [Oil paintings for the living room](https://maisondeterra.github.io/collections/living-room/)
+- [White peony oil paintings](https://maisondeterra.github.io/collections/white-peony/)
