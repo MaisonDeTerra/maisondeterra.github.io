@@ -561,10 +561,7 @@ section{padding:44px 0 8px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
 .sec-head p{color:var(--muted);margin:6px 0 0;max-width:40rem}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
-.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:500}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.toolbar{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:20px 0 4px}
+.toolbar{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:20px 0 24px}
 .search{flex:1 1 260px;max-width:420px}
 .search label,.sort label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.06em;
 text-transform:uppercase;color:var(--muted);margin:0 0 6px}
@@ -881,9 +878,6 @@ align-items:center;justify-content:center;z-index:2;padding:0}
     </div>
     <p class="results" id="results" aria-live="polite"></p>
   </div>
-  <div class="chips" role="group" aria-label="Filter by collection">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><span id="chips"></span>
-  </div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No paintings match that search. Try a name, a collection, or an SKU like MDT-OIL-A01.</p>
   <div class="load-more"><button type="button" id="load-more" hidden>Show more paintings</button></div>
@@ -1094,19 +1088,6 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
       +'<div class="gal-thumbs" data-gal-thumbs>'+thumbs+'</div>'
       +'</div>';
   }
-
-  // filter chips from series data
-  document.querySelector('.chip[data-filter="all"]').textContent='All · '+FEED.products.length;
-  var chipsBox=document.getElementById('chips');
-  Object.keys(series).forEach(function(k){
-    var n=FEED.products.filter(function(p){return p.series===k;}).length;
-    if(!n)return;
-    var b=document.createElement('button');
-    b.type='button';b.className='chip';b.setAttribute('data-filter',k);
-    b.setAttribute('aria-pressed','false');
-    b.textContent=series[k].name_en+' · '+n;
-    chipsBox.appendChild(b);chipsBox.appendChild(document.createTextNode(' '));
-  });
 
   // Lightbox: click the main gallery image to enlarge; click again to zoom
   // in on the paint surface, swipe or use the arrows to move through images.
@@ -1361,7 +1342,7 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
 
   // Catalogue view: collection filter + search + sort + batched rendering,
   // so the shop stays fast as the catalogue grows past 100 paintings.
-  var chips=document.querySelectorAll('.chip'), cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
   var BATCH=12, view={filter:'all',query:'',sort:'featured',shown:BATCH};
   var resultsEl=document.getElementById('results'),
       emptyEl=document.getElementById('empty'),
@@ -1391,10 +1372,6 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
     moreBtn.hidden=visible>=matched.length;
     moreBtn.textContent='Show more paintings ('+(matched.length-visible)+' remaining)';
   }
-  chips.forEach(function(ch){ch.addEventListener('click',function(){
-    chips.forEach(function(c){c.setAttribute('aria-pressed',c===ch?'true':'false');});
-    view.filter=ch.getAttribute('data-filter');view.shown=BATCH;applyView();
-  });});
   document.getElementById('search').addEventListener('input',function(e){
     view.query=e.target.value.trim().toLowerCase();view.shown=BATCH;applyView();
   });
@@ -1403,8 +1380,7 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
     view.sort=e.target.value;view.shown=BATCH;applyView();});
   document.querySelectorAll('[data-shop-filter]').forEach(function(a){
     a.addEventListener('click',function(){
-      var chip=document.querySelector('.chip[data-filter="'+a.getAttribute('data-shop-filter')+'"]');
-      if(chip)chip.click();});});
+      view.filter=a.getAttribute('data-shop-filter');view.shown=BATCH;applyView();});});
   document.getElementById('nav-search').addEventListener('click',function(){
     setTimeout(function(){document.getElementById('search').focus();},400);});
   // Deep links (#a01 …) must land on a visible card even beyond the first batch.
@@ -1415,8 +1391,6 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
     view.filter='all';view.query='';view.sort='featured';
     document.getElementById('search').value='';
     document.getElementById('sort').value='featured';
-    chips.forEach(function(c){c.setAttribute('aria-pressed',
-      c.getAttribute('data-filter')==='all'?'true':'false');});
     view.shown=Number(card.dataset.index)+1;applyView();
   }
   window.addEventListener('hashchange',revealHash);
