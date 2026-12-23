@@ -2265,9 +2265,12 @@ var FEED = {"faqs":[{"a":"Yes. Each design is AI-assisted, and the painting itse
   function matches(card){
     if(view.filter!=='all'&&card.getAttribute('data-series')!==view.filter)return false;
     if(!view.query)return true;
-    var raw=card.getAttribute('data-search'), flat=card.getAttribute('data-search-norm');
+    var raw=card.getAttribute('data-search');
+    var words=raw.split(/[^a-z0-9]+/).filter(Boolean);
     return view.query.split(/\s+/).every(function(w){
-      return raw.indexOf(w)>-1||flat.indexOf(norm(w))>-1;});
+      return w.split(/[^a-z0-9]+/).filter(Boolean).every(function(part){
+        return words.indexOf(part)>-1;});
+    });
   }
   function applyView(){
     var matched=cards.filter(matches);
